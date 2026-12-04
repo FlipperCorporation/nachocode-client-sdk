@@ -2,16 +2,16 @@ import { ReactNode, ReactElement } from 'react';
 
 declare global {
   /**
-   * nachocode JavaScript Client SDK Type Declaration v1.11.4
+   * nachocode JavaScript Client SDK Type Declaration v2.0.0
    *
    * GitHub
    *   - https://github.com/FlipperCorporation/nachocode-client-sdk
    *   - https://github.com/FlipperCorporation/nachocode-client-sdk-js
    *
    * CDN
-   *   - https://cdn.nachocode.io/nachocode/client-sdk/@1.11.4/Nachocode.d.ts
+   *   - https://cdn.nachocode.io/nachocode/client-sdk/@2.0.0/Nachocode.d.ts
    *
-   * Last Updated Date: 2026-11-26
+   * Last Updated Date: 2026-12-02
    */
   namespace Nachocode {
     /**
@@ -146,7 +146,8 @@ declare global {
        * Checks whether the application is first launched or not.
        * @param callback - Called with `true` if this is the first launch, `false` otherwise.
        * @since 1.4.0
-       * @lastupdated 1.11.4 - Concurrent calls are all called back
+       * @updated 1.11.4 - Concurrent calls are all called back
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function checkFirstLaunch(
         callback: (isFirstLaunch: boolean) => void
@@ -196,7 +197,8 @@ declare global {
      *
      *   - _Currently, only iOS supported._
      * @since 1.4.0
-     * @lastupdated 1.6.1
+     * @updated 1.6.1
+     * @lastupdated 2.0.0 - `errorCode` is set only for a failure
      */
     namespace apple {
       /**
@@ -304,16 +306,14 @@ declare global {
       };
 
       export declare type AppsflyerResult =
-        | AppsflyerSuccessResult
-        | AppsflyerErrorResult;
+        AppsflyerSuccessResult | AppsflyerErrorResult;
 
       interface GetCustomerUserIdSuccessResult extends AppsflyerSuccessResult {
         userId: string;
       }
 
       export declare type GetCustomerUserIdResult =
-        | GetCustomerUserIdSuccessResult
-        | AppsflyerErrorResult;
+        GetCustomerUserIdSuccessResult | AppsflyerErrorResult;
 
       /**
        * @example
@@ -421,25 +421,21 @@ declare global {
         Omit<Record<string, string>, keyof BaseDeepLinkData>;
 
       export declare type AttributionData =
-        | ConversionData
-        | DeepLinkData
-        | DeferredDeepLinkData;
+        ConversionData | DeepLinkData | DeferredDeepLinkData;
 
       interface GetAttributionDataSuccessResult extends AppsflyerSuccessResult {
         data: AttributionData;
       }
 
       export declare type GetAttributionDataResult =
-        | GetAttributionDataSuccessResult
-        | AppsflyerErrorResult;
+        GetAttributionDataSuccessResult | AppsflyerErrorResult;
 
       interface GetAttributionListSuccessResult extends AppsflyerSuccessResult {
         data: AttributionData[];
       }
 
       export declare type GetAttributionListResult =
-        | GetAttributionListSuccessResult
-        | AppsflyerErrorResult;
+        GetAttributionListSuccessResult | AppsflyerErrorResult;
 
       /**
        * Function to set a customer user id with provided parameter `customUserId` to Appsflyer feature in the native layer.
@@ -450,7 +446,8 @@ declare global {
        * @param customUserId - client customer user identifier.
        * @since 1.7.0
        * @updated 1.8.0 - renamed from `setCustomUserId` to `setCustomerUserId`
-       * @lastupdated 1.11.4 - Concurrent calls are all resolved
+       * @updated 1.11.4 - Concurrent calls are all resolved
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function setCustomerUserId(
         customUserId: string
@@ -460,7 +457,8 @@ declare global {
        * Function to get registered customer user id for Appsflyer features in the native layer.
        * @since 1.7.0
        * @updated 1.8.0 - renamed from `getCustomUserId` to `getCustomerUserId`
-       * @lastupdated 1.11.4 - Concurrent calls are all resolved
+       * @updated 1.11.4 - Concurrent calls are all resolved
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function getCustomerUserId(): Promise<GetCustomerUserIdResult>;
 
@@ -468,14 +466,16 @@ declare global {
        * Function to delete registered customer user id from Appsflyer feature in the native layer.
        * @since 1.7.0
        * @updated 1.8.0 - renamed from `deleteCustomUserId` to `deleteCustomerUserId`
-       * @lastupdated 1.11.4 - Concurrent calls are all resolved
+       * @updated 1.11.4 - Concurrent calls are all resolved
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function deleteCustomerUserId(): Promise<AppsflyerResult>;
 
       /**
        * Function to get attribution data.
        * @since 1.7.0
-       * @lastupdated 1.11.4 - Concurrent calls are all resolved
+       * @updated 1.11.4 - Concurrent calls are all resolved
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function getAttributionData(): Promise<GetAttributionDataResult>;
 
@@ -483,7 +483,8 @@ declare global {
        * Function to clear attribution data.
        * @param timestamp - Unix epoch time in milliseconds to clear specific attribution data with the given time.
        * @since 1.7.0
-       * @lastupdated 1.11.4 - Concurrent calls are all resolved
+       * @updated 1.11.4 - Concurrent calls are all resolved
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function clearAttributionData(
         timestamp?: number
@@ -492,14 +493,16 @@ declare global {
       /**
        * Function to get attribution data list.
        * @since 1.7.0
-       * @lastupdated 1.11.4 - Concurrent calls are all resolved
+       * @updated 1.11.4 - Concurrent calls are all resolved
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function getAttributionList(): Promise<GetAttributionListResult>;
 
       /**
        * Function to clear attribution data list.
        * @since 1.7.0
-       * @lastupdated 1.11.4 - Concurrent calls are all resolved
+       * @updated 1.11.4 - Concurrent calls are all resolved
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function clearAttributionList(): Promise<AppsflyerResult>;
 
@@ -508,7 +511,8 @@ declare global {
        * @param eventName - Custom event name
        * @param values - Custom event value object
        * @since 1.7.0
-       * @lastupdated 1.11.4 - Concurrent calls are all resolved
+       * @updated 1.11.4 - Concurrent calls are all resolved
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function logEvent(
         eventName: string,
@@ -537,7 +541,8 @@ declare global {
        * Function to check availability of biometrics authentication.
        * Calls callback function with the value whether it is available or not.
        * @since 1.3.0
-       * @lastupdated 1.11.4 - Concurrent calls are all called back
+       * @updated 1.11.4 - Concurrent calls are all called back
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher, `code` of the error is the error code
        */
       function canUseBiometrics(
         callback: (available: boolean, error?: SDKError) => void
@@ -547,6 +552,7 @@ declare global {
        * Function to use native biometrics authentication.
        * Calls callback function with the authentication result.
        * @since 1.3.0
+       * @lastupdated 2.0.0 - `code` of the error is the error code on app source version 2.0.0 or higher
        */
       function useBiometrics(
         callback: (result: AuthenticationResult) => void
@@ -715,7 +721,8 @@ declare global {
        * - Web
        * @since 1.4.0
        * @updated 1.6.3 - updated to support `Web` platforms
-       * @lastupdated 1.11.4 - No longer throws where Clipboard API is unavailable, concurrent calls are all called back
+       * @updated 1.11.4 - No longer throws where Clipboard API is unavailable, concurrent calls are all called back
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function getText(callback: (text: string) => void): void;
 
@@ -815,8 +822,7 @@ declare global {
        * @since 1.8.0
        */
       export declare type GetSafeAreaInsetsResult =
-        | GetSafeAreaInsetsSuccessResult
-        | GetSafeAreaInsetsErrorResult;
+        GetSafeAreaInsetsSuccessResult | GetSafeAreaInsetsErrorResult;
 
       /**
        * Detect the device type using the User-Agent string.
@@ -837,7 +843,8 @@ declare global {
        *   alert(message);
        * });
        * @since 1.3.0
-       * @lastupdated 1.11.4 - Concurrent calls are all called back
+       * @updated 1.11.4 - Concurrent calls are all called back
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function getBatteryLevel(
         callback: (status: {
@@ -855,7 +862,8 @@ declare global {
        *   alert(message);
        * });
        * @since 1.4.0
-       * @lastupdated 1.11.4 - Concurrent calls are all called back
+       * @updated 1.11.4 - Concurrent calls are all called back
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function getCurrentLanguage(callback: (language: string) => void): void;
 
@@ -885,7 +893,8 @@ declare global {
        * Retrieves the network status from the native layer.
        * Calls callback function with the value.
        * @since 1.3.0
-       * @lastupdated 1.11.4 - Concurrent calls are all called back
+       * @updated 1.11.4 - Concurrent calls are all called back
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function getNetworkStatus(
         callback: (status: {
@@ -909,7 +918,8 @@ declare global {
        * }
        * @since 1.8.0
        * @updated 1.10.5 - Android safe area insets calculation added
-       * @lastupdated 1.11.4 - Concurrent calls are all resolved
+       * @updated 1.11.4 - Concurrent calls are all resolved
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function getSafeAreaInsets(): Promise<GetSafeAreaInsetsResult>;
 
@@ -1134,7 +1144,8 @@ declare global {
     /**
      * Namespace for Facebook native features
      * @since 1.4.0
-     * @lastupdated 1.9.0 - `logEvent` added
+     * @updated 1.9.0 - `logEvent` added
+     * @lastupdated 2.0.0 - `errorCode` is set only for a failure
      */
     namespace facebook {
       /**
@@ -1162,8 +1173,7 @@ declare global {
        * @lastupdated 1.6.1
        */
       export declare type FacebookResult =
-        | FacebookSuccessResult
-        | FacebookErrorResult;
+        FacebookSuccessResult | FacebookErrorResult;
 
       /**
        * Reserved facebook permission types
@@ -1305,7 +1315,8 @@ declare global {
        * Function to trigger Firebase Analytics app event.
        * @returns {Promise<FirebaseResult>}
        * @since 1.11.0
-       * @lastupdated 1.11.4 - Concurrent calls are all resolved
+       * @updated 1.11.4 - Concurrent calls are all resolved
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function logEvent(
         /**
@@ -1323,7 +1334,8 @@ declare global {
        * Function to set user property in Firebase Analytics.
        * @returns {Promise<FirebaseResult>}
        * @since 1.11.0
-       * @lastupdated 1.11.4 - A number value is sent as a string, concurrent calls are all resolved
+       * @updated 1.11.4 - A number value is sent as a string, concurrent calls are all resolved
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function setUserProperty(
         /**
@@ -1341,7 +1353,8 @@ declare global {
        * Function to delete user property in Firebase Analytics.
        * @returns {Promise<FirebaseResult>}
        * @since 1.11.0
-       * @lastupdated 1.11.4 - Concurrent calls are all resolved
+       * @updated 1.11.4 - Concurrent calls are all resolved
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function deleteUserProperty(
         /**
@@ -1353,7 +1366,8 @@ declare global {
     /**
      * Namespace for Google native features
      * @since 1.5.0
-     * @lastupdated 1.6.1
+     * @updated 1.6.1
+     * @lastupdated 2.0.0 - Results of a failure include `errorCode`
      */
     namespace google {
       /**
@@ -1387,6 +1401,11 @@ declare global {
          * Google native feature result message from native layer when failed.
          */
         message: string;
+        /**
+         * Failure result error code of Google native feature. (ex. `ERR-NNA-EGA-01`)
+         * @since 2.0.0
+         */
+        errorCode?: string;
       };
       /**
        * Google result from native layer
@@ -1394,8 +1413,7 @@ declare global {
        * @lastupdated 1.6.1
        */
       export declare type GoogleResult =
-        | GoogleSuccessResult
-        | GoogleErrorResult;
+        GoogleSuccessResult | GoogleErrorResult;
 
       /**
        * Google user data from native layer
@@ -1504,7 +1522,8 @@ declare global {
     /**
      * Namespace for Kakao native features
      * @since 1.5.0
-     * @lastupdated 1.6.1
+     * @updated 1.6.1
+     * @lastupdated 2.0.0 - Results of a failure include `errorCode`
      */
     namespace kakao {
       /**
@@ -1538,6 +1557,11 @@ declare global {
          * Kakao native feature result message from native layer when failed.
          */
         message: string;
+        /**
+         * Failure result error code of Kakao native feature. (ex. `ERR-NNA-EKA-01`)
+         * @since 2.0.0
+         */
+        errorCode?: string;
       };
       /**
        * Kakao result from native layer
@@ -1829,7 +1853,8 @@ declare global {
        * @param data - Data to send kakao
        * @param callback - Callback function called after sharing kakao
        * @since 1.5.0
-       * @lastupdated 1.11.4 - No longer throws when `data` is `null`, the object passed as `data` is no longer modified, a callback of a previous call is not called again when `callback` is omitted
+       * @updated 1.11.4 - No longer throws when `data` is `null`, the object passed as `data` is no longer modified, a callback of a previous call is not called again when `callback` is omitted
+       * @lastupdated 2.0.0 - `statusCode` of a failure stays a Kakao share status code, the callback is called on Android app source versions lower than 2.0.0 too
        */
       function share(
         type: KakaoShareType,
@@ -1897,8 +1922,7 @@ declare global {
        * @since 1.11.3
        */
       export declare type GetAppCountryListResult =
-        | GetAppCountryListSuccessResult
-        | GetAppCountryListErrorResult;
+        GetAppCountryListSuccessResult | GetAppCountryListErrorResult;
 
       /**
        * Result structure for successfully retrieving the current application country code.
@@ -1930,8 +1954,7 @@ declare global {
        * @since 1.11.3
        */
       export declare type GetAppCountryCodeResult =
-        | GetCountryCodeSuccessResult
-        | GetCountryCodeErrorResult;
+        GetCountryCodeSuccessResult | GetCountryCodeErrorResult;
 
       /**
        * Result structure for setting the application country code.
@@ -1946,14 +1969,16 @@ declare global {
       /**
        * Retrieves the list of supported application countries.
        * @since 1.11.3
-       * @lastupdated 1.11.4 - Concurrent calls are all resolved
+       * @updated 1.11.4 - Concurrent calls are all resolved
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function getAppCountryList(): Promise<GetAppCountryListResult>;
 
       /**
        * Retrieves the current application country code.
        * @since 1.11.3
-       * @lastupdated 1.11.4 - Concurrent calls are all resolved
+       * @updated 1.11.4 - Concurrent calls are all resolved
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function getAppCountryCode(): Promise<GetAppCountryCodeResult>;
 
@@ -1961,7 +1986,8 @@ declare global {
        * Sets the application country code.
        * @param countryCode - The country code to set.
        * @since 1.11.3
-       * @lastupdated 1.11.4 - Concurrent calls are all resolved
+       * @updated 1.11.4 - Concurrent calls are all resolved
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function setAppCountryCode(
         countryCode: string
@@ -2035,8 +2061,7 @@ declare global {
        * @since 1.6.2
        */
       export declare type GetCurrentPositionResult =
-        | GetCurrentPositionSuccessResult
-        | GetCurrentPositionErrorResult;
+        GetCurrentPositionSuccessResult | GetCurrentPositionErrorResult;
 
       /**
        * Retrieves the current location position of the device.
@@ -2050,7 +2075,8 @@ declare global {
        * - **iOS** : Uses native interface
        * - **Web** : Uses Web Geolocation API
        * @since 1.6.2
-       * @lastupdated 1.11.4 - Resolves with an error where Geolocation API is unavailable, concurrent calls are all resolved
+       * @updated 1.11.4 - Resolves with an error where Geolocation API is unavailable, concurrent calls are all resolved
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function getCurrentPosition(): Promise<GetCurrentPositionResult>;
     }
@@ -2058,6 +2084,7 @@ declare global {
     /**
      * Namespace for Naver native features
      * @since 1.9.0
+     * @lastupdated 2.0.0 - `errorCode` is set only for a failure
      */
     namespace naver {
       /**
@@ -2278,7 +2305,8 @@ declare global {
        *
        * Asks if optional parameter `ask` is set `true`.
        * @since 1.2.0
-       * @lastupdated 1.11.4 - The callback receives only the result of its own permission type (app source version 1.11.10 on Android, 1.11.6 on iOS or higher), and is not called again with the result of a later call made without a callback
+       * @updated 1.11.4 - The callback receives only the result of its own permission type (app source version 1.11.10 on Android, 1.11.6 on iOS or higher), and is not called again with the result of a later call made without a callback
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function checkPermission(
         option: {
@@ -2310,7 +2338,8 @@ declare global {
        *
        * Calls callback function with selected data.
        * @since 1.2.0
-       * @lastupdated 1.11.4 - Concurrent calls with the same key are all called back
+       * @updated 1.11.4 - Concurrent calls with the same key are all called back
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function getData(key: string, callback: (data: string) => void): void;
 
@@ -2549,7 +2578,8 @@ declare global {
        * @since 1.0.0
        * @updated 1.6.3 - Set return type to `string`
        * @updated 1.10.0 - Set return type to `Promise<string>`
-       * @lastupdated 1.11.4 - Always resolves with a `string`, concurrent calls are all resolved
+       * @updated 1.11.4 - Always resolves with a `string`, concurrent calls are all resolved
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function getPushToken(): Promise<string>;
 
@@ -2586,7 +2616,8 @@ declare global {
        *  id: 1,
        * });
        * @since 1.4.1
-       * @lastupdated 1.11.4 - Warns about an invalid `scheduledTime` and about iOS app source versions lower than 1.11.6 ignoring it, the callback receives an error result and a numeric `id`, and is not called again by a later call made without a callback
+       * @updated 1.11.4 - Warns about an invalid `scheduledTime` and about iOS app source versions lower than 1.11.6 ignoring it, the callback receives an error result and a numeric `id`, and is not called again by a later call made without a callback
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher, `statusCode` of a failure stays the error code
        */
       function sendLocalPush(
         payload: LocalPushPayload,
@@ -2610,7 +2641,8 @@ declare global {
        * @server Calls nachocode server api internally
        * @since 1.6.0
        * @updated 1.6.1 - Updated from `callback` to `Promise`
-       * @lastupdated 1.11.4 - Concurrent calls are all resolved with their own topic result, `status` is "error" whenever the native layer failed
+       * @updated 1.11.4 - Concurrent calls are all resolved with their own topic result, `status` is "error" whenever the native layer failed
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function subscribePushTopic(topic: string): Promise<PushTopicResult>;
 
@@ -2622,7 +2654,8 @@ declare global {
        * @server Calls nachocode server api internally
        * @since 1.6.0
        * @updated 1.6.1 - Updated from `callback` to `Promise`
-       * @lastupdated 1.11.4 - Concurrent calls are all resolved with their own topic result, `status` is "error" whenever the native layer failed
+       * @updated 1.11.4 - Concurrent calls are all resolved with their own topic result, `status` is "error" whenever the native layer failed
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function unsubscribePushTopic(topic: string): Promise<PushTopicResult>;
 
@@ -2632,7 +2665,8 @@ declare global {
        * Calls `callback` function with the list data.
        * @param callback - Callback called with the response from native layer.
        * @since 1.6.0
-       * @lastupdated 1.11.4 - Concurrent calls are all called back
+       * @updated 1.11.4 - Concurrent calls are all called back
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function getSubscriptionList(
         callback: (subscriptionList: Array<string>) => void
@@ -2644,7 +2678,8 @@ declare global {
        * Calls `callback` function with the list data.
        * @param callback - Callback called with the response from native layer.
        * @since 1.10.0
-       * @lastupdated 1.11.4 - Concurrent calls are all called back
+       * @updated 1.11.4 - Concurrent calls are all called back
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function getMarketingSubscriptionList(
         callback: (subscriptionList: Array<string>) => void
@@ -2655,7 +2690,8 @@ declare global {
        * @param allowed - Whether the user agrees to receive marketing push notifications.
        * @since 1.10.0
        * @updated 1.10.1 - Updated return type for better handling
-       * @lastupdated 1.11.4 - Concurrent calls are all resolved
+       * @updated 1.11.4 - Concurrent calls are all resolved
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function setMarketingAllowed(
         allowed: boolean
@@ -2677,7 +2713,8 @@ declare global {
        * //   user: true
        * // }
        * @since 1.10.0
-       * @lastupdated 1.11.4 - Concurrent calls are all resolved
+       * @updated 1.11.4 - Concurrent calls are all resolved
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function getMarketingAllowed(): Promise<GetMarketingAllowedResult>;
 
@@ -2686,7 +2723,8 @@ declare global {
        * @param allowed - Whether the user agrees to receive night push notifications.
        * @since 1.10.0
        * @updated 1.10.1 - Updated return type for better handling
-       * @lastupdated 1.11.4 - Concurrent calls are all resolved
+       * @updated 1.11.4 - Concurrent calls are all resolved
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function setNightAllowed(
         allowed: boolean
@@ -2708,7 +2746,8 @@ declare global {
        * // }
        * @since 1.10.0
        * @updated 1.10.2 - Updated return type for better handling
-       * @lastupdated 1.11.4 - Resolves with `{ guest: null, user: null }` instead of `null` before initialization or on web environment, concurrent calls are all resolved
+       * @updated 1.11.4 - Resolves with `{ guest: null, user: null }` instead of `null` before initialization or on web environment, concurrent calls are all resolved
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function getNightAllowed(): Promise<GetMarketingAllowedResult>;
 
@@ -2730,7 +2769,8 @@ declare global {
        * //   statusCode: 200,
        * // }
        * @since 1.10.2
-       * @lastupdated 1.11.4 - The object passed as `data` is no longer modified, concurrent calls are all resolved
+       * @updated 1.11.4 - The object passed as `data` is no longer modified, concurrent calls are all resolved
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function setMarketingPreference(data: {
         /**
@@ -2758,7 +2798,8 @@ declare global {
        * //   user: { marketingAllowed: true, nightAllowed: false }
        * // }
        * @since 1.10.2
-       * @lastupdated 1.11.4 - Concurrent calls are all resolved
+       * @updated 1.11.4 - Concurrent calls are all resolved
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function getMarketingPreference(): Promise<GetMarketingPreferenceResult>;
     }
@@ -2771,7 +2812,8 @@ declare global {
       /**
        * Opens QR code scanner.
        * @since 1.4.0
-       * @lastupdated 1.11.4 - A callback of a previous call is not called again when `callback` is omitted
+       * @updated 1.11.4 - A callback of a previous call is not called again when `callback` is omitted
+       * @lastupdated 2.0.0 - The callback gets no `error` with the scanned data. A callback declaring the `error` parameter gets the failure (app source version 2.0.0 or higher)
        */
       function openQRCodeScanner(
         option: {
@@ -2921,7 +2963,8 @@ declare global {
        * @param callback - Callback function called after sharing kakao
        * @since 1.2.0
        * @deprecated This method has been moved to `kakao` namespace since `SDK version 1.5.0`
-       * @lastupdated 1.11.4 - No longer throws when `data` is `null`, the object passed as `data` is no longer modified, a callback of a previous call is not called again when `callback` is omitted
+       * @updated 1.11.4 - No longer throws when `data` is `null`, the object passed as `data` is no longer modified, a callback of a previous call is not called again when `callback` is omitted
+       * @lastupdated 2.0.0 - `statusCode` of a failure stays a Kakao share status code
        */
       function sendKakao(
         type: KakaoShareType,
@@ -2999,8 +3042,7 @@ declare global {
        * @since 1.11.0
        */
       export declare type GetStoreCountryCodeResult =
-        | GetStoreCountryCodeSuccessResult
-        | GetStoreCountryCodeErrorResult;
+        GetStoreCountryCodeSuccessResult | GetStoreCountryCodeErrorResult;
 
       /**
        * Opens Apple App Store or Google Play Store.
@@ -3070,7 +3112,8 @@ declare global {
        *   console.error(result.message);
        * }
        * @since 1.11.0
-       * @lastupdated 1.11.4 - Concurrent calls are all resolved
+       * @updated 1.11.4 - Concurrent calls are all resolved
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function getStoreCountryCode(): Promise<GetStoreCountryCodeResult>;
     }
@@ -3078,6 +3121,7 @@ declare global {
     /**
      * Namespace for tabbar functions
      * @since 1.0.3
+     * @lastupdated 2.0.0 - `setBadge`, `setBubble` added
      */
     namespace tabbar {
       /**
@@ -3098,6 +3142,109 @@ declare global {
        * @since 1.0.3
        */
       function hide(): void;
+
+      /**
+       * Tab bar result from native layer
+       * @since 2.0.0
+       */
+      export declare type TabbarResult = {
+        /**
+         * Whether the request was successful or not
+         */
+        status: 'success' | 'error';
+        /**
+         * Status code. `200` when successful.
+         */
+        statusCode: number;
+        /**
+         * Error code, exists when failed.
+         * - `ERR-NNI-TAB-01`, `ERR-NNA-TAB-01` : the app does not use the tab bar
+         * - `ERR-NS-ITB-*` : the request is not sent (ex. app source version lower than 2.0.0)
+         */
+        errorCode?: string;
+        /**
+         * Result message, describes the failure when failed
+         */
+        message: string;
+      };
+
+      /**
+       * Tab badge colors
+       * @since 2.0.0
+       */
+      export declare type TabBadgeOption = {
+        /**
+         * Badge color, `#RRGGBB` or `#RRGGBBAA`. Default color when omitted.
+         */
+        backgroundColor?: string;
+        /**
+         * Number color, `#RRGGBB` or `#RRGGBBAA`. Default color when omitted.
+         */
+        textColor?: string;
+      };
+
+      /**
+       * Tab bubble style and duration
+       * @since 2.0.0
+       */
+      export declare type TabBubbleOption = {
+        /**
+         * Text color, `#RRGGBB` or `#RRGGBBAA`. Default color when omitted.
+         */
+        textColor?: string;
+        /**
+         * Bubble color, `#RRGGBB` or `#RRGGBBAA`. Default color when omitted.
+         */
+        backgroundColor?: string;
+        /**
+         * Whether to animate the bubble. Default `true`.
+         */
+        animated?: boolean;
+        /**
+         * Seconds to show the bubble. Stays until removed when omitted or `0`.
+         */
+        duration?: number;
+      };
+
+      /**
+       * Shows or removes the badge on a tab.
+       *
+       * Requires app source version 2.0.0 or higher.
+       * @param tabId - Id of the tab, a number starting from `1` for the first tab (ex. `1` or `'1'`)
+       * @param badge - Badge to show
+       * - number greater than `0` : number badge, shown as `99+` above 99
+       * - `'dot'` : dot without a number
+       * - `0` or `null` : removes the badge
+       * @param option - Badge colors
+       * @example
+       * await Nachocode.tabbar.setBadge(1, 5);
+       * await Nachocode.tabbar.setBadge(2, 'dot', { backgroundColor: '#FF3B30' });
+       * await Nachocode.tabbar.setBadge(1, 0); // removes the badge
+       * @since 2.0.0
+       */
+      function setBadge(
+        tabId: string | number,
+        badge: number | 'dot' | null,
+        option?: TabBadgeOption
+      ): Promise<TabbarResult>;
+
+      /**
+       * Shows or removes the speech bubble above a tab.
+       *
+       * Requires app source version 2.0.0 or higher.
+       * @param tabId - Id of the tab, a number starting from `1` for the first tab (ex. `1` or `'1'`)
+       * @param text - Text of the bubble. An empty string removes the bubble.
+       * @param option - Bubble style and duration
+       * @example
+       * await Nachocode.tabbar.setBubble(2, '신규!', { duration: 5 });
+       * await Nachocode.tabbar.setBubble(2, ''); // removes the bubble
+       * @since 2.0.0
+       */
+      function setBubble(
+        tabId: string | number,
+        text: string,
+        option?: TabBubbleOption
+      ): Promise<TabbarResult>;
     }
 
     /**
@@ -3142,14 +3289,14 @@ declare global {
        * @since 1.11.1
        */
       export declare type CheckTelecomUserTokenResult =
-        | CheckTelecomUserTokenSuccessResult
-        | CheckTelecomUserTokenErrorResult;
+        CheckTelecomUserTokenSuccessResult | CheckTelecomUserTokenErrorResult;
 
       /**
        * Sets the telecom user token.
        * @param {string} token - The telecom user token
        * @since 1.11.1
-       * @lastupdated 1.11.4 - Concurrent calls are all resolved
+       * @updated 1.11.4 - Concurrent calls are all resolved
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function setTelecomUserToken(
         token: string
@@ -3159,7 +3306,8 @@ declare global {
        * Deletes the telecom user token.
        * @returns {Promise<TelecomUserTokenResult>}
        * @since 1.11.1
-       * @lastupdated 1.11.4 - Concurrent calls are all resolved
+       * @updated 1.11.4 - Concurrent calls are all resolved
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function deleteTelecomUserToken(): Promise<TelecomUserTokenResult>;
 
@@ -3167,7 +3315,8 @@ declare global {
        * Checks whether the telecom user token exists or not.
        * @returns {Promise<CheckTelecomUserTokenResult>}
        * @since 1.11.1
-       * @lastupdated 1.11.4 - Concurrent calls are all resolved
+       * @updated 1.11.4 - Concurrent calls are all resolved
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function checkTelecomUserToken(): Promise<CheckTelecomUserTokenResult>;
     }
@@ -3198,7 +3347,8 @@ declare global {
        * @since 1.10.0
        * @updated 1.10.1 - Updated return type for better handling
        * @updated 1.11.2 - Added push token registration before setting user id to ensure that the push token is registered with the user id in the app server.
-       * @lastupdated 1.11.4 - The user id is kept only when the native layer succeeded, concurrent calls are all resolved
+       * @updated 1.11.4 - The user id is kept only when the native layer succeeded, concurrent calls are all resolved
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function setUserId(userId: string): Promise<UserOperationResult>;
 
@@ -3208,7 +3358,8 @@ declare global {
        * - Returns `null` if there is no registered user id or unavailable to get.
        * - Default returned value : `Promise<null>`
        * @since 1.10.0
-       * @lastupdated 1.11.4 - Concurrent calls are all resolved
+       * @updated 1.11.4 - Concurrent calls are all resolved
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function getUserId(): Promise<string | null>;
 
@@ -3216,14 +3367,16 @@ declare global {
        * Function to delete registered user id in the native layer.
        * @since 1.10.0
        * @updated 1.10.1 - Updated return type for better handling
-       * @lastupdated 1.11.4 - Concurrent calls are all resolved
+       * @updated 1.11.4 - Concurrent calls are all resolved
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function deleteUserId(): Promise<UserOperationResult>;
 
       /**
        * Function to withdraw current user in the native layer, deletes all data related to the user.
        * @since 1.10.4
-       * @lastupdated 1.11.4 - Concurrent calls are all resolved
+       * @updated 1.11.4 - Concurrent calls are all resolved
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function withdrawUser(): Promise<UserOperationResult>;
     }
@@ -3379,14 +3532,16 @@ declare global {
       /**
        * Get whether haptics feedback is used or not from native.
        * @since 1.1.0
-       * @lastupdated 1.11.4 - Concurrent calls are all called back
+       * @updated 1.11.4 - Concurrent calls are all called back
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function getHaptics(callback: (enable: boolean) => void): void;
 
       /**
        * Get whether vibration is used or not from native.
        * @since 1.1.0
-       * @lastupdated 1.11.4 - Concurrent calls are all called back
+       * @updated 1.11.4 - Concurrent calls are all called back
+       * @lastupdated 2.0.0 - Each concurrent call gets its own result on app source version 2.0.0 or higher
        */
       function getVibration(callback: (enable: boolean) => void): void;
 

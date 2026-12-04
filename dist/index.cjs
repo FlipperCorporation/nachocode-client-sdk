@@ -6,7 +6,7 @@ const SCRIPT_ID = 'nachocode-client-sdk';
 const SCRIPT_LOADING_ATTRIBUTE = 'data-nachocode-loading';
 const SCRIPT_URL = 'https://cdn.nachocode.io/nachocode/client-sdk/';
 const SCRIPT_NAME = 'client-sdk.min.js';
-const LATEST_VERSION = '1.11.4';
+const LATEST_VERSION = '2.0.0';
 const INIT_EVENT = 'init';
 
 let cachedPromise;
