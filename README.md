@@ -153,7 +153,10 @@ initSDK();
 
 ```jsx
 // import { NachoProvider, useNachocodeContext } from 'nachocode-client-sdk';
-import { NachoProvider, useNachocodeContext } from 'nachocode-client-sdk/bundled';
+import {
+  NachoProvider,
+  useNachocodeContext,
+} from 'nachocode-client-sdk/bundled';
 
 export default function App() {
   return (
