@@ -1,6 +1,6 @@
 {
   "name": "nachocode-client-sdk",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "nachocode Client SDK",
   "type": "module",
   "main": "dist/index.cjs",
@@ -15,6 +15,16 @@
       "require": {
         "types": "./dist/index.d.cts",
         "default": "./dist/index.cjs"
+      }
+    },
+    "./bundled": {
+      "import": {
+        "types": "./dist/bundled.d.ts",
+        "default": "./dist/bundled.esm.js"
+      },
+      "require": {
+        "types": "./dist/bundled.d.cts",
+        "default": "./dist/bundled.cjs"
       }
     },
     "./package.json": "./package.json"
@@ -61,6 +71,7 @@
   },
   "files": [
     "dist",
+    "bundled",
     "types",
     "README.md"
   ],

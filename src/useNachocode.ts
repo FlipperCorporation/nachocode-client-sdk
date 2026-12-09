@@ -3,7 +3,18 @@ import { useEffect, useState } from 'react';
 
 // Custom module dependencies
 import { loadNachocode } from './loadNachocode';
-import type { NachocodeState, OnInitialized } from './types';
+import type { NachocodeSDK, NachocodeState, OnInitialized } from './types';
+
+/**
+ * SDK를 준비(로드·초기화)하는 함수. `loadNachocode` 와 시그니처가 같다.
+ * @internal
+ */
+export type NachocodeLoader = (
+  apiKey: string,
+  options?: Nachocode.InitializeOptions,
+  version?: Nachocode.VersionString,
+  onInitialized?: OnInitialized
+) => Promise<NachocodeSDK>;
 
 const LOADING_STATE: NachocodeState = {
   isLoading: true,
@@ -31,10 +42,12 @@ export function assertHooksSupported(caller: string): void {
 /**
  * `useNachocode` 훅과 `NachoProvider` 가 공유하는 SDK 로드 로직
  * @param caller - 로그에 표시할 호출 주체 이름
+ * @param load - SDK를 준비하는 함수 (CDN 로드 또는 패키지에 포함된 SDK)
  * @internal
  */
 export function useNachocodeLoader(
   caller: string,
+  load: NachocodeLoader,
   apiKey: string,
   options?: Nachocode.InitializeOptions,
   version?: Nachocode.VersionString,
@@ -53,7 +66,7 @@ export function useNachocodeLoader(
       console.log(`[Nachocode] ${caller} mounted.`);
     }
 
-    loadNachocode(apiKey, options, version, onInitialized)
+    load(apiKey, options, version, onInitialized)
       .then(sdk => {
         if (!isActive) return;
 
@@ -106,6 +119,7 @@ export function useNachocode(
 ): NachocodeState {
   return useNachocodeLoader(
     'useNachocode',
+    loadNachocode,
     apiKey,
     options,
     version,

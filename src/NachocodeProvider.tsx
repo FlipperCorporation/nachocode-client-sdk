@@ -3,8 +3,10 @@ import { createContext, createElement, useContext } from 'react';
 import type { Context, ReactElement, ReactNode } from 'react';
 
 // Custom module dependencies
+import { loadNachocode } from './loadNachocode';
 import type { NachocodeState, OnInitialized } from './types';
 import { assertHooksSupported, useNachocodeLoader } from './useNachocode';
+import type { NachocodeLoader } from './useNachocode';
 
 /**
  * `NachoProvider` props
@@ -46,19 +48,16 @@ function getNachoContext(): Context<NachocodeState | null> {
 }
 
 /**
- * nachocode SDK를 로드하고, 하위 컴포넌트에 로드 상태를 제공하는 Provider
- *
- * React 16.8 이상이 필요하다.
+ * `NachoProvider` 구현. SDK를 준비하는 방법(`load`)만 엔트리마다 다르다.
+ * @internal
  */
-export function NachoProvider({
-  apiKey,
-  options,
-  version,
-  onInitialized,
-  children,
-}: NachoProviderProps): ReactElement {
+export function useNachoProvider(
+  load: NachocodeLoader,
+  { apiKey, options, version, onInitialized, children }: NachoProviderProps
+): ReactElement {
   const state = useNachocodeLoader(
     'NachoProvider',
+    load,
     apiKey,
     options,
     version,
@@ -67,6 +66,15 @@ export function NachoProvider({
 
   // JSX 대신 `createElement` 를 사용해 `react/jsx-runtime`(React 16.14+) 에 의존하지 않는다.
   return createElement(getNachoContext().Provider, { value: state }, children);
+}
+
+/**
+ * nachocode SDK를 로드하고, 하위 컴포넌트에 로드 상태를 제공하는 Provider
+ *
+ * React 16.8 이상이 필요하다.
+ */
+export function NachoProvider(props: NachoProviderProps): ReactElement {
+  return useNachoProvider(loadNachocode, props);
 }
 
 /**

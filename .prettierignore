@@ -48,6 +48,9 @@ tmp
 # released files
 releases/**/*.min.js
 
+# 패키지에 포함하는 SDK 배포본 (원본 그대로 유지)
+vendor/**/*.min.js
+
 # Lock files
 package-lock.json
 yarn.lock
