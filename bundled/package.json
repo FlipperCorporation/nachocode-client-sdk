@@ -1,0 +1,9 @@
+{
+  "name": "nachocode-client-sdk/bundled",
+  "private": true,
+  "description": "`exports` 필드를 지원하지 않는 번들러·TypeScript 설정을 위한 `nachocode-client-sdk/bundled` 경로",
+  "main": "../dist/bundled.cjs",
+  "module": "../dist/bundled.esm.js",
+  "types": "../dist/bundled.d.ts",
+  "sideEffects": false
+}

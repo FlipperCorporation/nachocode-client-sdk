@@ -27,6 +27,7 @@
     - [2️⃣ `useNachocode` (React Hook 방식)](#2️⃣-usenachocode-react-hook-방식)
       - [`useNachocode()` 반환값](#usenachocode-반환값)
     - [3️⃣ `loadNachocode` 직접 사용](#3️⃣-loadnachocode-직접-사용)
+    - [4️⃣ 패키지에 포함된 SDK 사용 (`nachocode-client-sdk/bundled`)](#4️⃣-패키지에-포함된-sdk-사용-nachocode-client-sdkbundled)
   - [SDK 초기화 옵션 (`InitializeOptions`)](#sdk-초기화-옵션-initializeoptions)
   - [SDK 초기화 완료 콜백 (`onInitialized`)](#sdk-초기화-완료-콜백-oninitialized)
   - [SDK 버전 관리](#sdk-버전-관리)
@@ -69,6 +70,7 @@ yarn add nachocode-client-sdk
 ## 사용법
 
 nachocode Client SDK는 세 가지 방법으로 사용할 수 있습니다.
+SDK를 CDN에서 받지 않고 웹 배포에 함께 포함하려면 [4️⃣ 패키지에 포함된 SDK 사용](#4️⃣-패키지에-포함된-sdk-사용-nachocode-client-sdkbundled)을 참고하세요.
 
 ### 1️⃣ `NachoProvider`, `useNachocodeContext` (React Context 방식)
 
@@ -141,6 +143,33 @@ async function initSDK() {
 
 initSDK();
 ```
+
+### 4️⃣ 패키지에 포함된 SDK 사용 (`nachocode-client-sdk/bundled`)
+
+- 기본 방식은 SDK 본체(`client-sdk.min.js`)를 nachocode CDN에서 받아옵니다.
+- `nachocode-client-sdk/bundled`에서 가져오면 **패키지에 포함된 SDK**로 초기화하며, CDN으로 SDK 요청을 보내지 않습니다.
+- 외부 CDN 응답이 느리거나 불안정한 환경(특정 국가, 사내망 등)에서 SDK를 웹 배포에 함께 포함하고 싶을 때 사용하세요.
+- `NachoProvider`, `useNachocodeContext`, `useNachocode`, `loadNachocode`의 이름과 사용법은 기본 방식과 같으므로 **가져오는 경로만 바꾸면 됩니다.**
+
+```jsx
+// import { NachoProvider, useNachocodeContext } from 'nachocode-client-sdk';
+import { NachoProvider, useNachocodeContext } from 'nachocode-client-sdk/bundled';
+
+export default function App() {
+  return (
+    <NachoProvider apiKey="your-api-key-here">
+      <MyComponent />
+    </NachoProvider>
+  );
+}
+```
+
+> ⚠️ 이 방식을 사용할 때 알아둘 점
+>
+> - SDK 본체가 애플리케이션 번들에 포함되어 번들 크기가 약 200KB(압축 전송 시 약 40KB) 늘어납니다.
+> - SDK 버전이 설치한 패키지 버전에 고정됩니다. **SDK 업데이트를 반영하려면 `nachocode-client-sdk` 패키지를 업데이트한 뒤 다시 빌드·배포해야 합니다.**
+> - `version` 인자(prop)는 사용되지 않습니다.
+> - 두 경로를 한 애플리케이션에서 함께 쓰면 먼저 호출된 쪽의 방식으로 SDK가 로드됩니다. CDN 요청을 없애려면 모든 곳에서 `nachocode-client-sdk/bundled`를 사용하세요.
 
 ---
 

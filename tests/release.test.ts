@@ -20,6 +20,12 @@ describe('SDK 버전 표기 일관성', () => {
     );
   });
 
+  test('패키지에 포함된 SDK(vendor/client-sdk.min.js)의 버전이 LATEST_VERSION과 같다', () => {
+    const sdk = read('vendor', 'client-sdk.min.js');
+
+    expect(sdk).toContain(`Nachocode JavaScript Client SDK v${LATEST_VERSION}`);
+  });
+
   test('README의 버전 안내가 LATEST_VERSION과 같다', () => {
     const readme = read('README.md');
 
